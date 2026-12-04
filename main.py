@@ -33,6 +33,9 @@ def main() -> None:
     # an excuse an AI coding agent gives for missing its deadline.
     assert "missed the deadline" in ENTRY, "entry must excuse a missed deadline"
     assert "context window" in ENTRY, "entry must hinge on an agent-only detail"
+    # The task caps the line at one sentence of at most 30 words.
+    assert len(ENTRY.split()) <= 30, f"entry is {len(ENTRY.split())} words"
+    assert ENTRY.rstrip().endswith("."), "entry must end as one sentence"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
